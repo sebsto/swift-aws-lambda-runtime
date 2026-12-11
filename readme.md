@@ -4,6 +4,7 @@ Develop and deploy AWS Lambda functions written in Swift.
 
 [![](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2Fawslabs%2Fswift-aws-lambda-runtime%2Fbadge%3Ftype%3Dswift-versions)](https://swiftpackageindex.com/awslabs/swift-aws-lambda-runtime)
 [![](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2Fawslabs%2Fswift-aws-lambda-runtime%2Fbadge%3Ftype%3Dplatforms)](https://swiftpackageindex.com/awslabs/swift-aws-lambda-runtime)
+[![CodSpeed](https://img.shields.io/endpoint?url=https://codspeed.io/badge.json)](https://app.codspeed.io/sebsto/swift-aws-lambda-runtime?utm_source=badge)
 
 The Swift AWS Lambda Runtime is an implementation of the [AWS Lambda Runtime API](https://docs.aws.amazon.com/lambda/latest/dg/runtimes-custom.html). It uses an embedded asynchronous HTTP client based on [SwiftNIO](https://github.com/apple/swift-nio) and provides a layered API for building a range of Lambda functions, from simple closures to complex, performance-sensitive event handlers.
 
