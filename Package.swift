@@ -189,3 +189,30 @@ let package = Package(
 
     ]
 )
+
+// CodSpeed benchmarks (see Benchmarks/README.md).
+// They are only part of the package when LAMBDA_BENCHMARKS is set, because their C target
+// is downloaded by Benchmarks/fetch-instrument-hooks.sh and is not committed.
+if Context.environment["LAMBDA_BENCHMARKS"] != nil {
+    package.targets += [
+        .target(
+            name: "CodSpeedInstrumentHooks",
+            path: "Benchmarks/CodSpeedInstrumentHooks",
+            sources: ["vendor/dist/core.c"],
+            publicHeadersPath: "include",
+            cSettings: [.headerSearchPath("vendor/includes")]
+        ),
+        .executableTarget(
+            name: "LambdaBenchmarks",
+            dependencies: [
+                .byName(name: "AWSLambdaRuntime"),
+                .byName(name: "CodSpeedInstrumentHooks"),
+                .product(name: "Logging", package: "swift-log"),
+                .product(name: "NIOCore", package: "swift-nio"),
+                .product(name: "NIOHTTP1", package: "swift-nio"),
+            ],
+            path: "Benchmarks/LambdaBenchmarks",
+            swiftSettings: defaultSwiftSettings
+        ),
+    ]
+}

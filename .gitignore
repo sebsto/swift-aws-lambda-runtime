@@ -16,3 +16,4 @@ nodejs
 .ash
 .kiro/
 .claude/
+/Benchmarks/CodSpeedInstrumentHooks/vendor/

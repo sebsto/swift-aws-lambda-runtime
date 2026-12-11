@@ -1,7 +1,7 @@
 # Makefile for library
 
 format:
-	swift format format --parallel --recursive --in-place ./Package*.swift Examples/ Sources/ Tests/ Plugins/
+	swift format format --parallel --recursive --in-place ./Package*.swift Examples/ Sources/ Tests/ Plugins/ Benchmarks/LambdaBenchmarks/
 
 doc-dependency:
 	# Dynamically add the swift-docc-plugin for doc generation
@@ -55,3 +55,14 @@ test-linux-6.4:
 
 # Run all three in sequence.
 test-linux: test-linux-6.2 test-linux-6.3 test-linux-6.4
+
+# CodSpeed benchmarks, see Benchmarks/README.md.
+.PHONY: benchmarks-build benchmarks
+
+benchmarks-build:
+	./Benchmarks/fetch-instrument-hooks.sh
+	LAMBDA_BENCHMARKS=1 swift build -c release --product LambdaBenchmarks
+
+# Requires the CodSpeed CLI: https://codspeed.io/docs/cli
+benchmarks: benchmarks-build
+	codspeed run -m simulation -- ./.build/release/LambdaBenchmarks
