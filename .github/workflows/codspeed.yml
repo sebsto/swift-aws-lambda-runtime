@@ -18,8 +18,8 @@ jobs:
     # Matches the Ubuntu version of the Swift toolchain installed below.
     runs-on: ubuntu-24.04
     permissions:
-      contents: read # required for actions/checkout
-      id-token: write # required for OIDC authentication with CodSpeed
+      contents: read  # required for actions/checkout
+      id-token: write  # required for OIDC authentication with CodSpeed
     env:
       SWIFT_VERSION: "6.4.3"
     steps:
